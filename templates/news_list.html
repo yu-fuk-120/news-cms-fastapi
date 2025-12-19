@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}ニュース一覧 - News CMS{% endblock %}
+
+{% block content %}
+<h2>ニュース一覧</h2>
+{% if news_items %}
+<ul>
+  {% for news in news_items %}
+    <li>
+      <strong>{{ news.title }}</strong>
+      <span class="date">{{ news.created_at.strftime("%Y-%m-%d %H:%M") }}</span>
+      <p>{{ news.body }}</p>
+      <div class="actions">
+        <a href="/news/{{ news.id }}" class="btn">詳細</a>
+        <a href="/news/{{ news.id }}/edit" class="btn btn-secondary">編集</a>
+      </div>
+    </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p>ニュースがありません。<a href="/news/create">新規作成</a>してください。</p>
+{% endif %}
+<a href="/news/create" class="btn">新規作成</a>
+{% endblock %}

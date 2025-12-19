@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}ニュース作成 - News CMS{% endblock %}
+
+{% block content %}
+<h2>ニュース作成</h2>
+<form method="post" action="/news/create">
+    <div>
+        <label for="title">タイトル:</label>
+        <input type="text" id="title" name="title" required>
+    </div>
+    <div>
+        <label for="body">本文:</label>
+        <textarea id="body" name="body" rows="10" required></textarea>
+    </div>
+    <div class="actions">
+        <button type="submit">作成</button>
+        <a href="/news" class="btn btn-secondary">キャンセル</a>
+    </div>
+</form>
+{% endblock %}
+

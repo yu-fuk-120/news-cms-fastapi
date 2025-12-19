@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}ニュース編集 - News CMS{% endblock %}
+
+{% block content %}
+<h2>ニュース編集</h2>
+<form method="post" action="/news/{{ news.id }}/edit">
+    <div>
+        <label for="title">タイトル:</label>
+        <input type="text" id="title" name="title" value="{{ news.title }}" required>
+    </div>
+    <div>
+        <label for="body">本文:</label>
+        <textarea id="body" name="body" rows="10" required>{{ news.body }}</textarea>
+    </div>
+    <div class="actions">
+        <button type="submit">更新</button>
+        <a href="/news/{{ news.id }}" class="btn btn-secondary">キャンセル</a>
+    </div>
+</form>
+{% endblock %}
+
