@@ -72,6 +72,28 @@ news-cms/
 └── README.md
 ```
 
+## デプロイ
+
+### Renderで公開（無料）
+
+1. [Render](https://render.com)にアカウント作成
+2. GitHubアカウントを連携
+3. 「New Web Service」を選択
+4. GitHubリポジトリを選択
+5. 設定：
+   - **Name**: `news-cms`
+   - **Environment**: `Python 3`
+   - **Build Command**: `pip install -r requirements.txt`
+   - **Start Command**: `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
+6. 「Create Web Service」をクリック
+
+### その他のデプロイオプション
+
+- **Railway**: https://railway.app
+- **Fly.io**: https://fly.io
+- **PythonAnywhere**: https://www.pythonanywhere.com
+- **Heroku**: https://www.heroku.com（有料）
+
 ## ライセンス
 
 MIT License
