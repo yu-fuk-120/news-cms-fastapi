@@ -9,17 +9,21 @@
   {% for news in news_items %}
     <li>
       <strong>{{ news.title }}</strong>
-      <span class="date">{{ news.created_at.strftime("%Y-%m-%d %H:%M") }}</span>
+      <span class="date">{{ (news.created_at|to_jst).strftime("%Y-%m-%d %H:%M") }}</span>
       <p>{{ news.body }}</p>
       <div class="actions">
         <a href="/news/{{ news.id }}" class="btn">詳細</a>
+        {% if current_user %}
         <a href="/news/{{ news.id }}/edit" class="btn btn-secondary">編集</a>
+        {% endif %}
       </div>
     </li>
   {% endfor %}
 </ul>
 {% else %}
-<p>ニュースがありません。<a href="/news/create">新規作成</a>してください。</p>
+<p>ニュースがありません。{% if current_user %}<a href="/news/create">新規作成</a>{% else %}<a href="/login">ログイン</a>して新規作成{% endif %}してください。</p>
 {% endif %}
+{% if current_user %}
 <a href="/news/create" class="btn">新規作成</a>
+{% endif %}
 {% endblock %}

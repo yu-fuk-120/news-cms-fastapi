@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}ログイン - News CMS{% endblock %}
+
+{% block content %}
+<h2>ログイン</h2>
+{% if error %}
+<div style="background-color: #fee; color: #c33; padding: 1rem; border-radius: 6px; margin-bottom: 1rem;">
+    {{ error }}
+</div>
+{% endif %}
+<form method="post" action="/login">
+    <div>
+        <label for="username">ユーザー名:</label>
+        <input type="text" id="username" name="username" required autofocus>
+    </div>
+    <div>
+        <label for="password">パスワード:</label>
+        <input type="password" id="password" name="password" required>
+    </div>
+    <div class="actions">
+        <button type="submit">ログイン</button>
+        <a href="/news" class="btn btn-secondary">キャンセル</a>
+    </div>
+</form>
+{% endblock %}
+
